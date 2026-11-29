@@ -11,6 +11,7 @@
     "typecheck": "tsc --noEmit",
     "test": "tsx --test tests/*.test.ts",
     "validate:site": "node scripts/validate-site.mjs",
+    "audit:indexing": "node scripts/audit-indexing.mjs",
     "test:e2e": "node scripts/e2e-smoke.mjs",
     "report:outbound": "node scripts/report-outbound.mjs",
     "verify:facts": "node scripts/verify-issuer-facts.mjs",
