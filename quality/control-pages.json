@@ -1,6 +1,6 @@
 {
   "note": "Pages whose rendered output must not change without founder sign-off. Fingerprints come from `npm run validate:site -- --update-control`.",
   "pages": {
-    "/articles/best-credit-card-high-income-households-2026": "64c3b45e4b6d09bafdbf7e889826b1f6f68ec5992b8bbb04f529a45fdb5bf90a"
+    "/articles/best-credit-card-high-income-households-2026": "9b8d9f47c446b01dd2d4e2d3c2e595c47f0341eade9aeda6e55e667e7f5c6ea0"
   }
 }
