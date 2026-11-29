@@ -145,7 +145,7 @@ const strategyArticle: EditorialArticle = {
   eyebrow: "Household Wallet Strategy",
   title: "Credit Card Strategy for $200k–$400k Households: Spend Mix Beats Income (2026)",
   metaDescription:
-    "At $200k–$400k of income, spend mix and travel pick the right cards. Year-2 net value for three household profiles across six wallets, math shown.",
+    "Two $300k households can need opposite wallets. Year-2 net value for home-centered, balanced and travel-heavy spend profiles across six card setups, math shown.",
   dek: `Two households earning $300,000 can need opposite wallets. In our Year-2 model, a home-centered household nets the most from **${homeBest.wallet.label}** (${usd(homeBest.result.net)} a year), while a travel-heavy one nets the most from **${travelBest.wallet.label}** (${usd(travelBest.result.net)}). Income only tells you which cards you can get approved for; your spend mix and how often you travel decide which ones pay.`,
   category: "Card stack strategy",
   updatedAt: UPDATED_AT,
