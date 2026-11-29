@@ -17,7 +17,23 @@ const handwrittenProfiles: CreditCardProfile[] = [
     rewardsSummary:
       "Best for travel and dining households that redeem Chase Ultimate Rewards through transfer partners or high-value travel redemptions.",
     creditsSummary:
-      "The flexible travel credit is the easiest value to capture; lifestyle credits require more active tracking and should be discounted unless they match existing behavior.",
+      "The $300 annual travel credit is the easiest value to capture. The rest need a specific booking path: up to $500 a year for The Edit prepaid hotel bookings, up to $300 a year in dining credits at Sapphire Reserve Exclusive Tables restaurants, and up to $300 a year in StubHub/viagogo credits. Count those only if they match plans you already have.",
+    earnRates: [
+      "8x points on Chase Travel purchases",
+      "4x points on flights and hotels booked direct",
+      "3x points on dining",
+      "1x on everything else",
+    ],
+    marketingOverstates: [
+      "The $795 fee is pitched against more than $1,000 of credits, but only the $300 travel credit is easy to use in full; The Edit, Exclusive Tables and StubHub credits each work through one channel.",
+      "The 8x rate applies only to bookings made through Chase Travel. Flights and hotels booked direct earn 4x.",
+      "Points are worth what you redeem them for. We value Ultimate Rewards at 1.6¢ (our published methodology), not at a best-case transfer redemption.",
+    ],
+    alternatives: [
+      { slug: "chase-sapphire-preferred", reason: "Ultimate Rewards points at a $95 fee, for travelers who don't need lounge access or the credit stack." },
+      { slug: "capital-one-venture-x", reason: "Lounge access and a $300 Capital One Travel credit at a $395 fee, if you're willing to book through Capital One's portal." },
+      { slug: "amex-platinum", reason: "Wider lounge access, including Centurion Lounges, at $895: worth it only if you use its hotel and lifestyle credits." },
+    ],
     travelPerks:
       "Strong travel protections, airport lounge access, and premium Chase travel benefits for households that fly regularly.",
     transferPartners:
@@ -103,7 +119,21 @@ const handwrittenProfiles: CreditCardProfile[] = [
     rewardsSummary:
       "Strong on flights and prepaid hotel bookings through Amex Travel, but weak for most everyday spending categories.",
     creditsSummary:
-      "Large stated credit value can be real for engaged users, but the calendar and enrollment burden is high.",
+      "The stated credits add up to $2,219 a year at face value: up to $600 in hotel credits on prepaid Fine Hotels + Resorts or The Hotel Collection bookings, up to $400 in Resy restaurant credits, up to $300 in digital entertainment credits, up to $300 in lululemon credits, up to $219 for CLEAR+, up to $200 in airline incidental fee credits and up to $200 in Uber Cash. Each is tied to one merchant or booking channel, so most households capture well under half.",
+    earnRates: [
+      "5x points on flights booked directly with airlines or with Amex Travel",
+      "No dining or grocery bonus: use another card for everyday spending",
+    ],
+    marketingOverstates: [
+      "The credit total is real only if you already spend with all seven merchants and booking channels; the $600 hotel credit, the largest, applies only to prepaid Fine Hotels + Resorts or The Hotel Collection stays.",
+      "Delta Sky Club access is 10 visits a Medallion Year, only when flying a same-day Delta flight, and not on Delta Main Basic fares.",
+      "Centurion Lounge guests cost $50 each ($30 for children aged 2 through 17) unless you spend $75,000 in a calendar year.",
+    ],
+    alternatives: [
+      { slug: "capital-one-venture-x", reason: "Lounge access for you and two guests at a $395 fee, with a simpler $300 travel credit." },
+      { slug: "chase-sapphire-reserve", reason: "Earns on dining and direct-booked hotels as well as flights, at a $795 fee." },
+      { slug: "amex-gold", reason: "Keeps Membership Rewards earning on restaurants and U.S. supermarkets at $325, without lounge access." },
+    ],
     travelPerks:
       "Centurion Lounge access, Priority Pass access, hotel status, premium travel credits, and travel-service benefits.",
     transferPartners:
@@ -147,9 +177,23 @@ const handwrittenProfiles: CreditCardProfile[] = [
     rewardsSummary:
       "Simple base earning and transferable miles make it easier to use than many premium competitors.",
     creditsSummary:
-      "The main value depends on using the travel credit and anniversary miles without treating portal-bound benefits as cash.",
+      "Two benefits carry the fee: a $300 annual credit for bookings through Capital One Travel, and 10,000 bonus miles every account anniversary (about $140 at our published 1.4¢ per mile). Together they exceed the $395 fee only if you use the whole credit, which means booking through Capital One's portal.",
     travelPerks:
-      "Premium travel benefits, lounge access, and a lower fee tier than Sapphire Reserve or Amex Platinum.",
+      "Complimentary lounge access for the cardholder and two guests at 1,300+ lounges, including Capital One Lounges and the Partner Lounge Network; Priority Pass access requires enrollment. The fee is lower than Sapphire Reserve's or Amex Platinum's.",
+    earnRates: [
+      "2 miles per dollar on every purchase",
+      "Higher rates on Capital One Travel bookings are not counted in our math",
+    ],
+    marketingOverstates: [
+      "The $300 credit applies only to bookings made through Capital One Travel; book direct and it goes unused.",
+      "2 miles per dollar beats a 2% card only when miles go to travel or transfer partners; redeemed as cash, it is no better than one.",
+      "Lounge access is described for primary cardholders; check the issuer's current rules before counting on it for authorized users.",
+    ],
+    alternatives: [
+      { slug: "chase-sapphire-reserve", reason: "Higher earn rates on dining and direct-booked travel, at twice the fee." },
+      { slug: "amex-platinum", reason: "The most lounge networks, including Centurion Lounges, if you'll use its credit stack at $895." },
+      { slug: "citi-double-cash", reason: "The same 2% headline rate with no fee, if you won't use the travel credit or lounges." },
+    ],
     transferPartners:
       "Capital One airline and hotel partners, including Air Canada, British Airways, Turkish Airlines, Flying Blue, Wyndham, and others.",
     recommendedUserTypes: [
@@ -272,7 +316,22 @@ const handwrittenProfiles: CreditCardProfile[] = [
     rewardsSummary:
       "High grocery and dining earning can create strong value for households that redeem Membership Rewards well.",
     creditsSummary:
-      "Food-related credits help justify the fee when they replace spending the household already intended to make.",
+      "Four food credits total $424 a year at face value: up to $120 in dining credits, up to $120 in Uber Cash, up to $100 in Resy credits and up to $84 in Dunkin' credits. They beat the $325 fee only when they replace spending you were already going to make at those merchants.",
+    earnRates: [
+      "4x points at restaurants worldwide, on up to $50,000 a year",
+      "4x points at U.S. supermarkets, on up to $25,000 a year",
+      "Other purchases earn less: pair it with a 2% card for everything else",
+    ],
+    marketingOverstates: [
+      "The $424 of credits is tied to four specific merchants and programs; a household that doesn't use Uber, Resy or Dunkin' captures a fraction of it.",
+      "4x stops at $50,000 a year at restaurants and $25,000 a year at U.S. supermarkets.",
+      "Points beat cash only if you redeem them well. We value Membership Rewards at 1.7¢ (our published methodology); as plain cash back they are worth less.",
+    ],
+    alternatives: [
+      { slug: "blue-cash-preferred", reason: "Cash back on U.S. supermarket spending, if you'd rather not manage points." },
+      { slug: "chase-sapphire-preferred", reason: "A $95-fee transferable-points card, if you don't want to track food credits." },
+      { slug: "citi-double-cash", reason: "Flat 2% on everything: the usual partner for Gold's non-bonus spending." },
+    ],
     travelPerks:
       "Not a lounge card; travel value comes mainly from Membership Rewards transfer partners.",
     transferPartners:

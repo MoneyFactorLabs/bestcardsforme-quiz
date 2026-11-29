@@ -69,15 +69,15 @@
       ]
     },
     "bilt-blue": {
-      "issuerUrl": "https://www.bilt.com/card",
+      "issuerUrl": "https://www.bilt.com/card/blue",
       "secondary": []
     },
     "bilt-obsidian": {
-      "issuerUrl": "https://www.bilt.com/card",
+      "issuerUrl": "https://www.bilt.com/card/obsidian",
       "secondary": []
     },
     "bilt-palladium": {
-      "issuerUrl": "https://www.bilt.com/card",
+      "issuerUrl": "https://www.bilt.com/card/palladium",
       "secondary": []
     },
     "hilton-aspire": {

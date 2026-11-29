@@ -18,6 +18,7 @@ Core thesis: MoneyFactor is a trusted financial decision platform, not an affili
   3. Search visibility
   4. AI citation potential (structured, citable, accurate content)
 - Still off-limits without an approved issue: rebuilds, redesigns, and title/meta changes without GSC data. The production rule below still applies.
+- **Publishing paused (2026-11-29, #40):** Search Console shows 52 of 60 sitemap URLs not indexed (32 crawled, 20 discovered; no technical blocker, see #37). No new articles or pages until the indexed count recovers; improve existing pages instead. Recheck coverage mid-December 2026.
 
 ## MoneyFactor.io — Live (parent platform)
 - Indexed and technically clean

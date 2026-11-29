@@ -987,7 +987,7 @@ export const articleBatch15To19: EditorialArticle[] = [
         "heading": "What \"$200k+ lifestyle\" looks like in spending terms",
         "body": [
           "Affluent household spending typically lands in approximately these ranges:",
-          "These aren't universal; every household differs. But the structural truth is that $200k+ households route enough spending through cards that bonus-category optimization meaningfully shifts captured value."
+          "These aren't universal; every household differs. But the structural truth is that $200k+ households route enough spending through cards that bonus-category optimization meaningfully shifts captured value. To see which card setup fits your own spend mix, our [$200k–$400k household strategy guide](/articles/credit-card-strategy-200k-400k-household-income-2026) works out Year-2 net value for home-centered, balanced and travel-heavy households."
         ],
         "bullets": [
           "**Dining out:** $400–$1,000+ per month",
