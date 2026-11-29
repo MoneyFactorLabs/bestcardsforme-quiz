@@ -30,7 +30,7 @@ const articleSeoTitleOverrides: Record<string, string> = {
   "best-credit-card-for-dining-restaurants-2026":
     "Best Dining Credit Card 2026: Cash Back vs Points",
   "credit-card-strategy-200k-400k-household-income-2026":
-    "Credit Card Strategy for $200k–$400k Households (2026)",
+    "$200k–$400k Households: Card Setup by Spend Mix (2026)",
   "best-second-credit-card-for-premium-card-owners-2026":
     "Best Second Card for Amex Platinum or Sapphire Reserve Owners",
   "multiple-premium-credit-cards-vs-one-2026":
