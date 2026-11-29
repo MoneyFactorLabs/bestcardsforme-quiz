@@ -145,11 +145,24 @@ function getProfileSections(profile: CreditCardProfile): ProductProfileSection[]
     { title: "Who should skip it", items: profile.skipIf },
   ];
 
-  // Hand-written premium profiles keep their original layout.
   const lounge = getLoungeSection(profile);
 
+  // Hand-written premium profiles have no value model or fact-check record, but show
+  // every registry-verified section they carry (earn rates, overstatements,
+  // alternatives, sources) so the page is not a thin copy of its siblings.
   if (!profile.factCheck) {
-    return [{ title: "Rewards summary", body: profile.rewardsSummary }, credits, ...(lounge ? [lounge] : []), ...fit];
+    return [
+      { title: "Rewards summary", body: profile.rewardsSummary },
+      ...(profile.earnRates?.length ? [{ title: "Earn rates", items: profile.earnRates }] : []),
+      credits,
+      ...(lounge ? [lounge] : []),
+      ...(profile.marketingOverstates?.length
+        ? [{ title: "What the marketing overstates", items: profile.marketingOverstates }]
+        : []),
+      ...fit,
+      ...getAlternativesSection(profile),
+      ...getSourcesSection(profile),
+    ];
   }
 
   const sections: ProductProfileSection[] = [];
@@ -187,22 +200,7 @@ function getProfileSections(profile: CreditCardProfile): ProductProfileSection[]
   }
 
   sections.push(...fit);
-
-  const alternatives = (profile.alternatives ?? [])
-    .map((alternative) => ({ alternative, target: getCreditCardProfileBySlug(alternative.slug) }))
-    .filter((entry): entry is { alternative: typeof entry.alternative; target: CreditCardProfile } =>
-      Boolean(entry.target),
-    );
-  if (alternatives.length > 0) {
-    sections.push({
-      title: "Alternatives to compare",
-      links: alternatives.map(({ alternative, target }) => ({
-        href: `/cards/${target.slug}`,
-        label: `${target.cardName} (${formatAnnualFee(target.annualFee)} annual fee)`,
-        description: alternative.reason,
-      })),
-    });
-  }
+  sections.push(...getAlternativesSection(profile));
 
   sections.push({
     title: "Fact check",
@@ -210,9 +208,41 @@ function getProfileSections(profile: CreditCardProfile): ProductProfileSection[]
     items: profile.factCheck.flags.map((flag) => `${factStatusLabels[flag.status]}: ${flag.note}`),
   });
 
-  const sources = (issuerSources.cards as Record<string, IssuerSourceEntry>)[profile.slug];
-  if (sources) {
-    sections.push({
+  sections.push(...getSourcesSection(profile));
+
+  return sections;
+}
+
+function getAlternativesSection(profile: CreditCardProfile): ProductProfileSection[] {
+  const alternatives = (profile.alternatives ?? [])
+    .map((alternative) => ({ alternative, target: getCreditCardProfileBySlug(alternative.slug) }))
+    .filter((entry): entry is { alternative: typeof entry.alternative; target: CreditCardProfile } =>
+      Boolean(entry.target),
+    );
+  if (alternatives.length === 0) return [];
+
+  return [
+    {
+      title: "Alternatives to compare",
+      links: alternatives.map(({ alternative, target }) => ({
+        href: `/cards/${target.slug}`,
+        label: `${target.cardName} (${formatAnnualFee(target.annualFee)} annual fee)`,
+        description: alternative.reason,
+      })),
+    },
+  ];
+}
+
+function getIssuerSources(profile: CreditCardProfile) {
+  return (issuerSources.cards as Record<string, IssuerSourceEntry>)[profile.slug];
+}
+
+function getSourcesSection(profile: CreditCardProfile): ProductProfileSection[] {
+  const sources = getIssuerSources(profile);
+  if (!sources) return [];
+
+  return [
+    {
       title: "Sources",
       links: [
         {
@@ -228,10 +258,8 @@ function getProfileSections(profile: CreditCardProfile): ProductProfileSection[]
           description: `Checked ${formatCheckedDate(source.checkedAt)}: ${source.covers}.`,
         })),
       ],
-    });
-  }
-
-  return sections;
+    },
+  ];
 }
 
 export function generateStaticParams() {
@@ -265,6 +293,8 @@ export default async function CardDetailsPage({ params }: CardDetailsPageProps) 
   const profile = getCreditCardProfileBySlug(slug);
 
   if (!profile) notFound();
+
+  const issuerPage = getIssuerSources(profile);
 
   return (
     <main className="min-h-screen">
@@ -326,9 +356,20 @@ export default async function CardDetailsPage({ params }: CardDetailsPageProps) 
               <div id="issuer-terms" className="rounded-md border border-blue-gray/70 bg-[#f5f8fb] p-4">
                 <p className="text-sm font-semibold text-navy">Issuer terms</p>
                 <p className="mt-2 text-sm leading-6 text-mid-navy/70">
-                  Future affiliate or issuer URLs should be routed through the centralized `/go/`
-                  path after compliance review.
+                  We don&apos;t take applications. Rates, fees, credits and the current welcome
+                  offer are set by {profile.issuer}; confirm them on the issuer&apos;s page before
+                  you apply.
                 </p>
+                {issuerPage && !issuerPage.discontinued ? (
+                  <a
+                    href={issuerPage.issuerUrl}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="mt-3 inline-block text-sm font-semibold text-accent-ink underline underline-offset-2 hover:text-navy"
+                  >
+                    Official {profile.cardName} page ↗
+                  </a>
+                ) : null}
               </div>
 
               <div id="offer-updates" className="rounded-md border border-blue-gray/70 bg-[#f5f8fb] p-4">

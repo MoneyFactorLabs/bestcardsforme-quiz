@@ -10,7 +10,8 @@
         "credit-card-strategy-200k-400k-household-income-2026",
         "amex-gold-vs-chase-sapphire-reserve-2026",
         "personal-vs-business-credit-card-for-business-spending-2026",
-        "/credit-card-lounge-access"
+        "/credit-card-lounge-access",
+        "/cards/[slug]"
       ],
       "secondary": [
         {
@@ -119,7 +120,8 @@
         "best-second-credit-card-for-premium-card-owners-2026",
         "multiple-premium-credit-cards-vs-one-2026",
         "capital-one-venture-x-vs-amex-platinum-2026",
-        "/credit-card-lounge-access"
+        "/credit-card-lounge-access",
+        "/cards/[slug]"
       ],
       "secondary": [
         {
@@ -333,7 +335,8 @@
         "best-second-credit-card-for-premium-card-owners-2026",
         "multiple-premium-credit-cards-vs-one-2026",
         "credit-card-strategy-200k-400k-household-income-2026",
-        "amex-gold-vs-chase-sapphire-reserve-2026"
+        "amex-gold-vs-chase-sapphire-reserve-2026",
+        "/cards/[slug]"
       ],
       "secondary": [
         {
@@ -405,7 +408,8 @@
         "best-second-credit-card-for-premium-card-owners-2026",
         "credit-card-strategy-200k-400k-household-income-2026",
         "capital-one-venture-x-vs-amex-platinum-2026",
-        "/credit-card-lounge-access"
+        "/credit-card-lounge-access",
+        "/cards/[slug]"
       ],
       "secondary": [
         {
