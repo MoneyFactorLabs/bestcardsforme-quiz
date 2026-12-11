@@ -15,7 +15,17 @@
       "absent": ["upgraded boardings", "Annual fee $149"]
     },
     "/cards/bilt-mastercard": {
-      "contains": ["Profile status: under re-review", "Bilt Blue ($0)"]
+      "contains": ["Profile status: retired", "Bilt Blue ($0)", "Retired card", "Closed to new applications"],
+      "absent": ["Verify terms before applying", "Read issuer terms", "Get offer updates by email", "Check current terms"]
+    },
+    "/cards/bilt-blue": {
+      "contains": ["Official Bilt Blue page", "Read issuer terms"]
+    },
+    "/cards/bilt-obsidian": {
+      "contains": ["Official Bilt Obsidian page", "Read issuer terms"]
+    },
+    "/cards/bilt-palladium": {
+      "contains": ["Official Bilt Palladium page", "Read issuer terms"]
     },
     "/cards": {
       "contains": ["Under review"],

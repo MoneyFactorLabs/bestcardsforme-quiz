@@ -167,7 +167,12 @@ function getProfileSections(profile: CreditCardProfile): ProductProfileSection[]
 
   const sections: ProductProfileSection[] = [];
 
-  if (profile.scoreStatus === "withheld") {
+  if (profile.factCheck.flags.some((flag) => flag.status === "discontinued")) {
+    sections.push({
+      title: "Profile status: retired",
+      body: "This profile records a discontinued product. It is closed to new applications.",
+    });
+  } else if (profile.scoreStatus === "withheld") {
     sections.push({
       title: "Profile status: under re-review",
       body: "This card changed materially and we have not yet verified the replacement terms, so we are not publishing a score or value estimate. The facts we could confirm are below.",
@@ -295,6 +300,10 @@ export default async function CardDetailsPage({ params }: CardDetailsPageProps) 
   if (!profile) notFound();
 
   const issuerPage = getIssuerSources(profile);
+  const retired = issuerPage?.discontinued === true;
+  const termsStatus = profile.factCheck
+    ? `Checked ${formatCheckedDate(profile.factCheck.checkedAt)}; verify before applying`
+    : "Verify before applying";
 
   return (
     <main className="min-h-screen">
@@ -313,15 +322,13 @@ export default async function CardDetailsPage({ params }: CardDetailsPageProps) 
           { label: "Best for", value: profile.bestFor },
           {
             label: "Terms status",
-            value: profile.factCheck
-              ? `Checked ${formatCheckedDate(profile.factCheck.checkedAt)}; verify before applying`
-              : "Verify before applying",
+            value: retired ? "Closed to new applications" : termsStatus,
           },
         ]}
         reviewedLabel={formatReviewedLabel(profile.reviewedAt)}
         scorecard={getScorecard(profile)}
         sections={getProfileSections(profile)}
-        recommendationCta={{
+        recommendationCta={retired ? undefined : {
           productName: profile.cardName,
           whyWeLikeIt: profile.bestFor,
           annualFee: formatAnnualFee(profile.annualFee),
@@ -331,66 +338,78 @@ export default async function CardDetailsPage({ params }: CardDetailsPageProps) 
         }}
         relatedArticles={getRelatedArticleItems(profile)}
         sidebar={
-          <aside className="w-full overflow-hidden rounded-lg border border-blue-gray/70 bg-white shadow-soft lg:sticky lg:top-5">
-            <div className="bg-navy p-5 text-white">
-              <p className="text-sm font-bold uppercase tracking-[0.2em] text-accent-bright">Next step</p>
-              <h2 className="mt-2 text-2xl font-semibold">Verify terms before applying</h2>
-              <p className="mt-3 text-sm leading-6 text-blue-gray">
-                Offers, fees, credits, and eligibility rules can change. Treat issuer terms as the
-                source of truth before any application decision.
+          retired ? (
+            <aside
+              id="issuer-terms"
+              className="w-full rounded-lg border border-blue-gray/70 bg-white p-5 shadow-soft lg:sticky lg:top-5"
+            >
+              <h2 className="text-xl font-semibold text-navy">Retired card</h2>
+              <p className="mt-2 text-sm leading-6 text-mid-navy/70">
+                This profile documents a historical product that is closed to new applications.
               </p>
-            </div>
-
-            <div className="grid gap-3 p-5">
-              <div className="rounded-md border border-accent/50 bg-accent/10 p-4">
-                <p className="text-sm font-semibold text-navy">Profile decision checks</p>
-                <ul className="mt-3 space-y-2 text-sm leading-6 text-mid-navy/75">
-                  <li>Annual fee clears realistic usage</li>
-                  <li>Perks match your travel or spending pattern</li>
-                  <li>Drawbacks are visible before you apply</li>
-                </ul>
+            </aside>
+          ) : (
+            <aside className="w-full overflow-hidden rounded-lg border border-blue-gray/70 bg-white shadow-soft lg:sticky lg:top-5">
+              <div className="bg-navy p-5 text-white">
+                <p className="text-sm font-bold uppercase tracking-[0.2em] text-accent-bright">Next step</p>
+                <h2 className="mt-2 text-2xl font-semibold">Verify terms before applying</h2>
+                <p className="mt-3 text-sm leading-6 text-blue-gray">
+                  Offers, fees, credits, and eligibility rules can change. Treat issuer terms as the
+                  source of truth before any application decision.
+                </p>
               </div>
 
-              <CardReviewActions cardId={profile.slug} affiliateSlug={profile.slug} />
+              <div className="grid gap-3 p-5">
+                <div className="rounded-md border border-accent/50 bg-accent/10 p-4">
+                  <p className="text-sm font-semibold text-navy">Profile decision checks</p>
+                  <ul className="mt-3 space-y-2 text-sm leading-6 text-mid-navy/75">
+                    <li>Annual fee clears realistic usage</li>
+                    <li>Perks match your travel or spending pattern</li>
+                    <li>Drawbacks are visible before you apply</li>
+                  </ul>
+                </div>
 
-              <div id="issuer-terms" className="rounded-md border border-blue-gray/70 bg-[#f5f8fb] p-4">
-                <p className="text-sm font-semibold text-navy">Issuer terms</p>
-                <p className="mt-2 text-sm leading-6 text-mid-navy/70">
-                  We don&apos;t take applications. Rates, fees, credits and the current welcome
-                  offer are set by {profile.issuer}; confirm them on the issuer&apos;s page before
-                  you apply.
-                </p>
-                {issuerPage && !issuerPage.discontinued ? (
-                  <a
-                    href={issuerPage.issuerUrl}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="mt-3 inline-block text-sm font-semibold text-accent-ink underline underline-offset-2 hover:text-navy"
-                  >
-                    Official {profile.cardName} page ↗
-                  </a>
-                ) : null}
-              </div>
+                <CardReviewActions cardId={profile.slug} affiliateSlug={profile.slug} />
 
-              <div id="offer-updates" className="rounded-md border border-blue-gray/70 bg-[#f5f8fb] p-4">
-                <p className="text-sm font-semibold text-navy">Offer updates</p>
-                <p className="mt-2 text-sm leading-6 text-mid-navy/70">
-                  Join the offer-watch list for this card. We use this request to understand which
-                  reviews readers want kept closest to current public terms.
-                </p>
-                <div className="mt-4">
-                  <LeadCaptureForm
-                    sourcePage="card_detail"
-                    sourceCard={profile.slug}
-                    inputId={`${profile.slug}-offer-email`}
-                    buttonLabel="Get offer updates"
-                    successMessage={`You're on the offer-watch list for ${profile.cardName}.`}
-                    variant="light"
-                  />
+                <div id="issuer-terms" className="rounded-md border border-blue-gray/70 bg-[#f5f8fb] p-4">
+                  <p className="text-sm font-semibold text-navy">Issuer terms</p>
+                  <p className="mt-2 text-sm leading-6 text-mid-navy/70">
+                    We don&apos;t take applications. Rates, fees, credits and the current welcome
+                    offer are set by {profile.issuer}; confirm them on the issuer&apos;s page before
+                    you apply.
+                  </p>
+                  {issuerPage ? (
+                    <a
+                      href={issuerPage.issuerUrl}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="mt-3 inline-block text-sm font-semibold text-accent-ink underline underline-offset-2 hover:text-navy"
+                    >
+                      Official {profile.cardName} page ↗
+                    </a>
+                  ) : null}
+                </div>
+
+                <div id="offer-updates" className="rounded-md border border-blue-gray/70 bg-[#f5f8fb] p-4">
+                  <p className="text-sm font-semibold text-navy">Offer updates</p>
+                  <p className="mt-2 text-sm leading-6 text-mid-navy/70">
+                    Join the offer-watch list for this card. We use this request to understand which
+                    reviews readers want kept closest to current public terms.
+                  </p>
+                  <div className="mt-4">
+                    <LeadCaptureForm
+                      sourcePage="card_detail"
+                      sourceCard={profile.slug}
+                      inputId={`${profile.slug}-offer-email`}
+                      buttonLabel="Get offer updates"
+                      successMessage={`You're on the offer-watch list for ${profile.cardName}.`}
+                      variant="light"
+                    />
+                  </div>
                 </div>
               </div>
-            </div>
-          </aside>
+            </aside>
+          )
         }
       >
         <Disclaimer />

@@ -23,7 +23,7 @@ export type ProductProfileLayoutProps = {
   reviewedLabel: string;
   scorecard?: ScorecardProps;
   sections: ProductProfileSection[];
-  recommendationCta: RecommendationCTAProps;
+  recommendationCta?: RecommendationCTAProps;
   relatedArticles?: RelatedArticleItem[];
   sidebar?: ReactNode;
   children?: ReactNode;
@@ -183,7 +183,7 @@ export function ProductProfileLayout({
             <ProductSection key={section.title} section={section} />
           ))}
 
-          <RecommendationCTA {...recommendationCta} />
+          {recommendationCta ? <RecommendationCTA {...recommendationCta} /> : null}
 
           {relatedArticles && relatedArticles.length > 0 && (
             <RelatedArticles items={relatedArticles} />
