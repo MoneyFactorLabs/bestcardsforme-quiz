@@ -33,7 +33,11 @@ If you already have Bilt Blue and pay $2,000 in eligible rent through Bilt, star
 | $500 | 1,000 at 0.5x | $5 | $2.50 |
 | $1,000 | 1,500 at 0.75x | $10 | $2.50 |
 
-At these rates, moving an extra $500 buys $5 of housing points and gives up $5 of purchase rewards. If your alternative is a rent payment earning zero with no Bilt Card, the same two choices each add $5 per cycle.
+At these rates, moving an extra $500 buys $5 of housing points and gives up $5 of purchase rewards. If you currently pay rent directly and earn zero rewards, either move adds $5 per cycle.
+
+If you already pay rent through Bilt without its card, use the rewards and fees on that payment as your baseline. Before January 15, 2027, Bilt lists up to 250 points and a $1.95 fee for paying rent by bank transfer outside the Bilt Alliance. If you earn all 250 points, that is $0.55 after the fee at 1¢ per point. Either move to Blue in the table then adds $4.45 per cycle over that payment method. [Bilt Rewards Terms, §6](https://www.bilt.com/terms) · [Bilt’s outside-Alliance payment options](https://support.biltrewards.com/hc/en-us/articles/37816821168141-Outside-of-the-Bilt-Alliance-What-are-the-different-payment-methods-I-can-use-for-rent)
+
+Starting January 15, Bilt says eligible on-time rent and mortgage payments without its card will earn a Daily Reward in place of the standard guaranteed points. Bilt says its cardholders and partner cards will still earn housing points. Check the fees and rewards for your actual payment method before applying the example to a later month. [Bilt Daily Rewards](https://support.biltrewards.com/hc/en-us/articles/49918502135437-Daily-Rewards)
 
 For an eligible $4,000 mortgage, $1,000 in qualifying Blue purchases reaches 0.5x and earns 2,000 housing points. Moving $2,000 reaches 0.75x and earns 3,000. At the same valuation, each move adds $7.50 over the 250-point floor after giving up $10 or $20 in purchase rewards, respectively. Compare the added housing points with the rewards you lose on each spending tier before changing where you put your purchases.
 
