@@ -1,6 +1,6 @@
 # Bilt Blue vs. Obsidian vs. Palladium
 
-**Editorial draft · Terms checked November 24, 2026**
+**Editorial draft · Terms checked December 11, 2026**
 
 Bilt Blue is the lowest-cost way to try the housing rewards program. Obsidian can make sense if one of its two 3x categories captures a large share of your card spend. Palladium needs substantial spending outside Obsidian’s bonus categories, useful premium benefits, or both. All three use the same housing tiers under the housing-only option, so a higher annual fee alone buys no higher housing multiplier.
 
@@ -52,7 +52,16 @@ Palladium’s 2x on ordinary purchases adds 1 point per dollar over Blue. At 1¢
 
 ## Check which terms apply to you
 
-Accounts opened on or after January 1, 2027 enter refreshed housing-only rewards. Earlier accounts generally move at their first anniversary in 2027. If Flexible Bilt Cash is your active option, you can elect to keep it and your existing credits in the Bilt app before that anniversary. After making that election, you can move to the refreshed terms later, effective the next billing cycle. That move is permanent. Compare each version’s annual credits using purchases you already plan to make.
+Accounts opened on or after January 1, 2027 enter refreshed housing-only rewards. Earlier accounts generally move at their first anniversary in 2027. If Flexible Bilt Cash is your active option, you can elect to keep it and your existing credits in the Bilt app before that anniversary. After making that election, you can move to the refreshed terms later, effective the next billing cycle. That move is permanent. Bilt defines the anniversary using your billing cycle. Check the date in the app before deciding.
+
+### What happens to your 2027 hotel credit
+
+| If you opened Obsidian or Palladium before 2027 and… | What happens to the hotel credit | When the refreshed annual Bilt Cash starts |
+| --- | --- | --- |
+| Move to refreshed terms automatically at your first 2027 anniversary | You receive the usual January 1 hotel credit ($50 Obsidian or $200 Palladium). The unused portion for the current benefit period expires when your terms switch. | At that anniversary |
+| Keep Flexible Bilt Cash and switch after that anniversary | Bilt converts $100 for Obsidian or $400 for Palladium, minus hotel credits you redeemed since your most recent anniversary, to Bilt Cash when the switch takes effect. | At your next anniversary |
+
+For example, suppose you keep the old Palladium terms at your first anniversary, redeem $200 in hotel credits after that date, and switch later that year. The switch converts $200 to Bilt Cash. The refreshed $600 annual credit is due at your next anniversary, subject to the account requirements. Compare both paths using hotel bookings you already plan to make. [Bilt Card Offer Terms](https://www.bilt.com/terms/bilt-card-offer-terms)
 
 ### Compare the two options before your anniversary
 
