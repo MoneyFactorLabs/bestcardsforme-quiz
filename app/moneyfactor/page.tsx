@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import Image from "next/image";
 
 export const metadata: Metadata = {
   title: "MoneyFactor — The Real Math Behind Every Money Decision",
@@ -31,10 +32,13 @@ export default function MoneyFactorLandingPage() {
       <section className="mx-auto w-full max-w-5xl px-5 py-10 sm:px-8 sm:py-14">
         <header className="rounded-lg border border-blue-gray/70 bg-white shadow-soft">
           <div className="border-b border-blue-gray/70 px-5 py-5 sm:px-8">
-            <p className="text-xl font-semibold tracking-[0.02em]">MoneyFactor</p>
-            <p className="mt-1 text-xs font-bold uppercase tracking-[0.22em] text-mid-navy/65">
-              The Real Math Behind Every Money Decision
-            </p>
+            <Image
+              src="/brand/moneyfactor-logo.svg"
+              alt="MoneyFactor"
+              width={2069}
+              height={346}
+              className="h-auto w-56 max-w-full sm:w-64"
+            />
           </div>
           <div className="px-5 py-10 sm:px-8 sm:py-14">
             <p className="text-sm font-bold uppercase tracking-[0.22em] text-accent-ink">
