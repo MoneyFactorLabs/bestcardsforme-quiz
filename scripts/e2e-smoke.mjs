@@ -134,6 +134,24 @@ async function checkQuiz(browser) {
   await page.goto(origin, { waitUntil: "load" });
   await page.getByRole("button", { name: /start quiz/i }).first().click();
 
+  const quizPrompt = page.locator("#quiz fieldset h2");
+  const firstQuestion = await quizPrompt.textContent();
+  const back = page.getByRole("button", { name: /back/i });
+  const backButton = await back.elementHandle();
+  if (!backButton) throw new Error("quiz: Back button is missing");
+  await page.locator("#quiz button[aria-pressed]").first().evaluate((answer, button) => {
+    answer.click();
+    button.click();
+  }, backButton);
+  await backButton.dispose();
+  const startQuiz = page.getByRole("button", { name: /start quiz/i }).first();
+  await startQuiz.waitFor();
+  await page.waitForTimeout(150);
+  await startQuiz.click();
+  if (await quizPrompt.textContent() !== firstQuestion) {
+    fail("quiz: a delayed answer advanced the quiz after Back");
+  }
+
   let ownedCardSelected = false;
   // Each answer advances the quiz; pick the first option until results render.
   for (let step = 0; step < 20; step += 1) {

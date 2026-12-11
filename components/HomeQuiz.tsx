@@ -31,6 +31,9 @@ export function HomeQuiz() {
   const [currentQuestionIndex, setCurrentQuestionIndex] = useState(0);
   const [answers, setAnswers] = useState<Partial<QuizAnswers>>({});
   const resultsHeading = useRef<HTMLHeadingElement>(null);
+  const pendingAdvance = useRef<number | undefined>(undefined);
+
+  useEffect(() => () => window.clearTimeout(pendingAdvance.current), []);
 
   // Each screen opens at its own top: otherwise a phone lands mid-page (e.g. on the
   // email form below the results) wherever the previous screen was scrolled to.
@@ -74,7 +77,9 @@ export function HomeQuiz() {
 
     setAnswers(nextAnswers);
 
-    window.setTimeout(() => {
+    window.clearTimeout(pendingAdvance.current);
+    pendingAdvance.current = window.setTimeout(() => {
+      pendingAdvance.current = undefined;
       setCurrentQuestionIndex(currentQuestionIndex + 1);
     }, 120);
   }
@@ -102,6 +107,8 @@ export function HomeQuiz() {
   }
 
   function handleBack() {
+    window.clearTimeout(pendingAdvance.current);
+    pendingAdvance.current = undefined;
     if (currentQuestionIndex === 0) {
       setScreen("landing");
       return;
